@@ -499,7 +499,7 @@ export default function OrderDetail({ skillCoinRefresh }: { skillCoinRefresh?: (
                 )}
 
                 {/* Generalized Report Issue Button for all order types */}
-                {order.status === 'delivered' && order.status !== 'disputed' && (
+                {order.status === 'delivered' && (
                   <button onClick={() => setShowReportForm(true)} className="w-full mt-2 bg-transparent text-orange-600 border border-orange-200 py-3 rounded-full font-medium text-sm hover:bg-orange-50 transition-colors">
                     Report an Issue
                   </button>
