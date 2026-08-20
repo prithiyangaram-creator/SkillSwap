@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #FAF7F2;
+    --foreground: #171412;
+    --primary: #FF5A36;
+    --primary-foreground: #FAF7F2;
+    --secondary: #7A8B7A;
+    --secondary-foreground: #FAF7F2;
+    --muted: #f0ece4;
+    --muted-foreground: #6b6762;
+    --accent: #FF5A36;
+    --accent-foreground: #FAF7F2;
+    --destructive: #ef4444;
+    --destructive-foreground: #fafafa;
+    --border: #e5e0d8;
+    --input: #e5e0d8;
+    --ring: #171412;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight text-foreground;
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/50 shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-1;
+  }
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-lg border border-white/60 shadow-lg;
+  }
+  .glass-dark {
+    @apply bg-[#1a1f1a]/80 backdrop-blur-lg border border-white/10 shadow-xl;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
